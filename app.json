@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Clear Energy",
+    "slug": "clear-energy-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/clear_energy_logo.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/clear_energy_logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f172a"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/clear_energy_logo.png",
+        "backgroundColor": "#0f172a"
+      }
+    }
+  }
+}
