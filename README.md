@@ -1,66 +1,45 @@
-# Clear Energy — React Native (3 screens)
+# Clear Energy Multi-App Take-Home
 
-Expo app with **Admin Pending**, **Customer Orders**, and **Driver Trip** screens. UI follows the take-home HTML mockups; data comes from **`mock-api.json`** (bundled fallback) or **`json-server`** per **`openapi.yaml`**.
+This repository is organized as a multi-app React Native workspace:
 
-## Support materials (in this repo)
+- `apps/customer` - Customer app (`My Orders`)
+- `apps/driver` - Driver app (`Today's route`)
+- `apps/admin` - Admin mobile app (`Pending Actions`)
+- `packages/shared` - Shared code (types, API client, tokens, transforms, hooks, and screen UIs)
 
-| File | Purpose |
-| --- | --- |
-| `mockups/customer_orders.html` | Visual reference — Customer "My Orders" |
-| `mockups/driver_trip.html` | Visual reference — Driver "Today's route" |
-| `mockups/admin_pending.html` | Visual reference — Admin "Pending Actions" |
-| `openapi.yaml` | API shape: `GET /orders`, `GET /trips`, `GET /pending-actions` |
-| `mock-api.json` | Mock backend data |
-| `assets/clear_energy_logo.png` | Brand logo |
+Support files from the brief:
 
-## Quick start
+- `mockups/customer_orders.html`
+- `mockups/driver_trip.html`
+- `mockups/admin_pending.html`
+- `openapi.yaml`
+- `mock-api.json`
+- `assets/clear_energy_logo.png`
 
-### 1. App
+## Install
 
 ```bash
 npm install
-npx expo start
 ```
 
-Open the home screen → pick Admin, Customer, or Driver.
+## Run each app
 
-### 2. Mock backend (optional)
+```bash
+npm run start:customer
+npm run start:driver
+npm run start:admin
+```
+
+## Run mock backend
 
 ```bash
 npm run mock-api
 ```
 
-Endpoints (see `openapi.yaml`):
+By default apps use `http://localhost:4000` and fall back to bundled `mock-api.json`.
 
-- `GET http://localhost:4000/orders?customerId=c-001`
-- `GET http://localhost:4000/trips?driverId=d-101`
-- `GET http://localhost:4000/pending-actions?adminId=a-201`
-
-The app tries `http://localhost:4000` first, then falls back to bundled `mock-api.json`.
-
-**Physical device:** set your machine IP:
+To use another host on device:
 
 ```bash
-# Windows PowerShell
 $env:EXPO_PUBLIC_API_URL="http://192.168.x.x:4000"
-npx expo start
 ```
-
-### 3. Design reference
-
-Open `mockups/*.html` in a browser to compare layout and colors.
-
-## API mapping
-
-| Screen | Endpoint | IDs |
-| --- | --- | --- |
-| Customer Orders | `/orders?customerId=` | `c-001` |
-| Driver Trip | `/trips?driverId=` | `d-101` |
-| Admin Pending | `/pending-actions?adminId=` | `a-201` |
-
-## Project structure
-
-- `src/api/client.ts` — fetch + bundled fallback
-- `src/data/transforms.ts` — API → UI (labels, grouping, SLA)
-- `src/screens/` — screen components
-- `mock-api.json` — source of truth for mock data

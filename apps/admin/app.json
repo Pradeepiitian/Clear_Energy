@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Clear Energy Admin",
+    "slug": "clear-energy-admin",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./clear_energy_logo.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./clear_energy_logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f172a"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./clear_energy_logo.png",
+        "backgroundColor": "#0f172a"
+      }
+    }
+  }
+}
